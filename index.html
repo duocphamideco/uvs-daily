@@ -506,6 +506,11 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
 .plib{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
 .plh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
 .plrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.pladd{flex:none;cursor:pointer}
+.plw{position:relative;flex:none}
+.plx{position:absolute;top:5px;right:5px;z-index:2;min-width:28px;height:28px;border-radius:14px;border:0;background:rgba(15,27,58,.78);color:#fff;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;padding:0 8px}
+.plx:hover{background:#b81d16}.plx.arm{background:#d7261e}
+.plnew{display:flex;align-items:center;justify-content:center;flex:none;width:110px;height:150px;border:2px dashed var(--line);border-radius:12px;color:var(--mut);font-size:13px;text-align:center;padding:8px}
 .plit{all:unset;cursor:pointer;flex:none;width:110px;scroll-snap-align:start;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);position:relative}
 .plit img{display:block;width:100%;height:120px;object-fit:cover;background:#fff}
 .plit span{display:block;font-size:12px;font-weight:600;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -655,10 +660,10 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
       <div class="pz">
         <div class="pzl">
           <div class="plib">
-            <div class="plh"><b>Thư viện poster</b><span class="hint" id="plCount">Đang tải…</span></div>
+            <div class="plh"><div><b>Thư viện poster (lưu Firebase, dùng trên mọi máy)</b><br><span class="hint" id="plCount">Đang tải…</span></div><label class="btn b-red mini pladd" id="plAdd">＋ Tải poster lên thư viện<input type="file" id="plFiles" accept="image/png,image/jpeg,image/webp" multiple hidden></label></div>
             <div class="plrow" id="plList"></div>
           </div>
-          <label class="pdrop" id="pDrop"><input type="file" id="pFile" accept="image/png,image/jpeg,image/webp" aria-label="Chọn ảnh poster"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 17v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b id="pDropT">Chọn ảnh poster</b><span id="pDropS">Hoặc kéo thả ảnh vào đây · PNG, JPG, WEBP · tối đa 30 MB</span></label>
+          <label class="pdrop" id="pDrop"><input type="file" id="pFile" accept="image/png,image/jpeg,image/webp" aria-label="Chọn ảnh poster"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 17v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b id="pDropT">Hoặc ghép nhanh một ảnh tạm</b><span id="pDropS">Ảnh tạm không lưu vào thư viện · PNG, JPG, WEBP · tối đa 30 MB</span></label>
           <div class="pprev" id="pzPrev">
             <div class="pph" id="pPh"><b>Poster sẽ hiện ở đây</b><span>Tải poster, QR của chính sách đang chọn sẽ tự đặt vào góc phải dưới.</span></div>
             <div class="pstage" id="pStage" hidden><canvas id="pCv" aria-label="Poster đang chỉnh"></canvas>
@@ -689,12 +694,13 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
             <label class="tg"><input type="checkbox" id="pPng" checked> Xuất PNG chất lượng cao (bỏ chọn = JPG nhẹ)</label>
           </div>
           <div class="box">
-            <h4>5. Lưu vào thư viện poster</h4>
-            <input id="plName" maxlength="60" placeholder="Tên poster, VD: Banner đại lý 2027" aria-label="Tên poster">
-            <button class="btn b-line mini" id="plSave" type="button">Lưu poster mới vào thư viện</button>
-            <button class="btn b-line mini" id="plSavePos" type="button" disabled>Lưu vị trí QR cho poster đang chọn</button>
-            <div class="row2"><button class="btn b-line mini" id="plDef" type="button" disabled>★ Đặt làm mặc định</button><button class="btn b-warn mini" id="plDel" type="button" disabled>Xóa poster</button></div>
-            <span class="hint">Poster mặc định + vị trí QR đã lưu dùng cho nút “Tải poster mặc định kèm QR” ở từng chính sách.</span>
+            <h4>5. Poster đang chọn</h4>
+            <button class="btn b-line mini" id="plSavePos" type="button" disabled>Lưu vị trí QR cho poster này</button>
+            <button class="btn b-line mini" id="plDef" type="button" disabled>★ Đặt làm poster mặc định</button>
+            <input id="plName" maxlength="60" placeholder="Tên poster khi lưu ảnh tạm" aria-label="Tên poster" hidden>
+            <button class="btn b-line mini" id="plSave" type="button" hidden>Lưu ảnh tạm thành poster trong thư viện</button>
+            <button class="btn b-warn mini" id="plDel" type="button" hidden disabled>Xóa poster</button>
+            <span class="hint">Vị trí QR đã lưu và poster mặc định được dùng cho nút “Tải poster mặc định kèm QR” ở từng chính sách.</span>
           </div>
           <button class="btn b-red" id="pExport" type="button" disabled>Tạo poster & tải ảnh</button>
           <button class="btn b-line mini" id="pClear" type="button">Xóa ảnh poster</button>
@@ -3449,6 +3455,7 @@ function syncQ(){
   const sc=($('#pStage').clientWidth||PZ.w)/PZ.w;const ct=$('#pCapIn').value.trim();c.style.fontSize=cl(Math.min(o.size*.12*sc,o.size*sc/Math.max(1,ct.length*.6)),6,34)+'px';c.textContent=ct;
   if(im.dataset.u!==PZ.qrUrl){im.src=PZ.qrUrl;im.dataset.u=PZ.qrUrl}
   PZ.size=Math.round(o.size/PZ.w*100);$('#pSizeV').textContent=PZ.size+'%';$('#pSize').value=cl(PZ.size,8,60);
+  $('#plSavePos').disabled=!(PZ.pid&&POS[PZ.pid]);
 }
 function fillQrSel(){
   const sel=$('#pQrSel');if(!sel)return;
@@ -3618,12 +3625,32 @@ function startPosters(){if(posStarted||!db)return;posStarted=true;
 function renderPosterLib(){
   const ids=Object.keys(POS).filter(k=>POS[k]&&POS[k].img).sort((a,b)=>(a===defPoster?-1:b===defPoster?1:(POS[b].createdAt||0)-(POS[a].createdAt||0)));
   $('#plCount').textContent=ids.length?ids.length+' poster · bấm để dùng':'Chưa có poster';
-  $('#plList').innerHTML=ids.length?ids.map(k=>`<button type="button" class="plit${k===PZ.pid?' on':''}" data-pid="${esc(k)}" title="${esc(POS[k].name||'')}">${k===defPoster?'<i>★ Mặc định</i>':''}<img src="${/^data:image\//.test(POS[k].img)?POS[k].img:''}" alt="" loading="lazy"><span>${esc(POS[k].name||'Poster')}</span></button>`).join(''):'<div class="plempty">Tải poster/banner lên ở ô bên dưới, chỉnh vị trí QR rồi bấm “Lưu poster mới vào thư viện”.</div>';
+  $('#plList').innerHTML=ids.length?ids.map(k=>`<div class="plw"><button type="button" class="plit${k===PZ.pid?' on':''}" data-pid="${esc(k)}" title="${esc(POS[k].name||'')}">${k===defPoster?'<i>★ Mặc định</i>':''}<img src="${/^data:image\//.test(POS[k].img)?POS[k].img:''}" alt="" loading="lazy"><span>${esc(POS[k].name||'Poster')}</span></button><button type="button" class="plx" data-del="${esc(k)}" aria-label="Xóa poster ${esc(POS[k].name||'')}" title="Xóa poster">×</button></div>`).join(''):'<div class="plempty">Chưa có poster. Bấm “＋ Tải poster lên thư viện” để thêm banner – chọn được nhiều ảnh một lần.</div>';
   const has=!!(PZ.pid&&POS[PZ.pid]);$('#plSavePos').disabled=!has||!PZ.ov;$('#plDef').disabled=!has||PZ.pid===defPoster;$('#plDel').disabled=!has;
+  const temp=!!(PZ.base&&!has);$('#plName').hidden=!temp;$('#plSave').hidden=!temp;
 }
 async function selectPoster(pid){const sp=POS[pid];if(!sp)return;try{const img=await loadImg(sp.img);setPosterImage(img,sp.name||'Poster',pid);$('#plName').value=sp.name||'';pmsg('Đang dùng poster “'+(sp.name||'')+'”.'+(sp.qr?' QR đã đặt theo vị trí đã lưu.':''),'ok')}catch(e){pmsg(e.message,'err')}}
-$('#plList').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(b)selectPoster(b.dataset.pid)});
-function posterData(){let out='';for(const [mx,q] of [[2000,.86],[1700,.84],[1400,.82],[1200,.8]]){const sc=Math.min(1,mx/Math.max(PZ.w,PZ.h)),w=Math.round(PZ.w*sc),h=Math.round(PZ.h*sc),cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(PZ.base,0,0,w,h);out=cv.toDataURL('image/jpeg',q);if(out.length<1500000)break}return out}
+$('#plList').addEventListener('click',async e=>{
+  const x=e.target.closest('[data-del]');
+  if(x){const id=x.dataset.del;if(!x.classList.contains('arm')){x.classList.add('arm');x.textContent='Xóa?';x._t=setTimeout(()=>{x.classList.remove('arm');x.textContent='×'},3500);return}
+    clearTimeout(x._t);try{await ref('posters/'+id).remove();if(defPoster===id)await ref('settings/defaultPoster').remove();if(PZ.pid===id)PZ.pid=null;renderPosterLib();pmsg('Đã xóa poster khỏi thư viện trên mọi máy.','ok')}catch(err){pmsg('Xóa thất bại: '+err.message,'err')}return}
+  const b=e.target.closest('[data-pid]');if(b)selectPoster(b.dataset.pid)});
+function compressPoster(img){let out='';const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;for(const [mx,q] of [[2000,.86],[1700,.84],[1400,.82],[1200,.8]]){const sc=Math.min(1,mx/Math.max(W,H)),w=Math.round(W*sc),h=Math.round(H*sc),cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(img,0,0,w,h);out=cv.toDataURL('image/jpeg',q);if(out.length<1500000)break}return out}
+$('#plFiles').addEventListener('change',async e=>{
+  const fs=[...e.target.files].slice(0,10);e.target.value='';if(!fs.length)return;
+  if(!db)return pmsg('Chưa kết nối Firebase.','err');
+  let ok=0,last=null;
+  for(const f of fs){
+    if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>30*1024*1024){pmsg(f.name+': cần ảnh PNG/JPG/WEBP dưới 30 MB.','err');continue}
+    pmsg('Đang tải lên '+f.name+'…','');const url=URL.createObjectURL(f);
+    try{const img=await loadImg(url),data=compressPoster(img),id='po'+gid();
+      await ref('posters/'+id).set({name:f.name.replace(/\.[^.]+$/,'').slice(0,60),img:data,cap:'Quét xem chính sách',frame:true,createdAt:TS(),by:(STAFF[me]||{}).name||''});
+      if(!defPoster){await ref('settings/defaultPoster').set(id);defPoster=id}ok++;last=id}
+    catch(err){pmsg(f.name+': '+err.message,'err')}finally{URL.revokeObjectURL(url)}
+  }
+  if(last){await selectPoster(last);pmsg('Đã lưu '+ok+' poster vào thư viện. Kéo QR tới chỗ đẹp rồi bấm “Lưu vị trí QR cho poster này”.','ok')}
+});
+function posterData(){return compressPoster(PZ.base)}
 const qrRatio=()=>PZ.ov?{x:PZ.ov.x/PZ.w,y:PZ.ov.y/PZ.h,s:PZ.ov.size/PZ.w}:null;
 $('#plSave').addEventListener('click',async()=>{
   if(!db)return pmsg('Chưa kết nối Firebase.','err');if(!PZ.base)return pmsg('Chọn ảnh poster trước.','err');
