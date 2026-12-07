@@ -1,10 +1,11 @@
 /* Báo giá UVS – IDECO · service worker
    Trang chính: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu.
    Firebase, Google Fonts và các tên miền khác không đi qua bộ nhớ đệm này. */
-const CACHE = 'uvs-daily-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'uvs-daily-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Lưu từng file riêng: thiếu một file cũng không làm hỏng việc cài đặt.
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

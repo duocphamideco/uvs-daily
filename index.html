@@ -6,8 +6,8 @@
 <title>Hợp tác UVS & Hamifa – IDECO</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f2350">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Báo giá UVS">
@@ -308,7 +308,11 @@ h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
 
 <style>
 .contact{background:linear-gradient(180deg,var(--bg),var(--soft))}
-.cbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cbox{display:block;max-width:760px;text-align:center}
+.cbox .lead{margin-left:auto;margin-right:auto}
+.cbox .kick{justify-content:center}
+.cbox .info{align-items:center}
+.cbox .info>div{text-align:left}
 .big{font-size:clamp(30px,4vw,46px);font-weight:900;line-height:1.05;color:var(--navy)}
 :root[data-theme=dark] .big{color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#fff}}
@@ -334,23 +338,12 @@ textarea{min-height:90px;resize:vertical}
     <div>
       <span class="kick">Liên hệ hợp tác</span>
       <p class="big">Cùng hợp tác<br><span>Cùng phát triển</span></p>
-      <p class="lead">Để lại vài thông tin, trang sẽ soạn sẵn lời nhắn và mở Zalo để quý đối tác gửi ngay cho IDECO – trên điện thoại hay máy tính đều được.</p>
+      <p class="lead">Quý đối tác cần thêm thông tin về sản phẩm hay chính sách, vui lòng liên hệ trực tiếp nhân viên phụ trách hoặc hotline IDECO.</p>
       <div class="info">
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d7261e" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><div><span class="meta">Hotline / Zalo</span><br><a class="hot js-tel js-phone" href="tel:0938151422">0938 151 422</a><br><span class="meta" id="staffLine"></span></div></div>
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d7261e" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Công ty TNHH TM DV Kết Giao Phát Triển Quốc Tế (IDECO)</b><br><span class="meta">9/3 Trịnh Đình Thảo, P. Tân Phú, TP. Hồ Chí Minh</span></div></div>
       </div>
     </div>
-    <form id="f" novalidate>
-      <h3>Đăng ký nhận chính sách qua Zalo</h3>
-      <label>Tên nhà thuốc / đại lý *<input id="fName" required autocomplete="organization"></label>
-      <label>Người liên hệ *<input id="fPerson" required autocomplete="name"></label>
-      <label>Số điện thoại *<input id="fPhone" required type="tel" inputmode="tel" autocomplete="tel"></label>
-      <label>Tỉnh / thành phố<input id="fCity" autocomplete="address-level1"></label>
-      <label class="full">Loại hình<select id="fType"><option>Nhà thuốc</option><option>Quầy thuốc</option><option>Chuỗi nhà thuốc</option><option>Đại lý / Nhà phân phối</option><option>Phòng khám / Spa</option><option>Khác</option></select></label>
-      <label class="full">Sản phẩm quan tâm / ghi chú<textarea id="fNote" placeholder="VD: quan tâm nhóm trị sẹo, cần báo giá sỉ và chính sách công nợ…"></textarea></label>
-      <div class="fsend"><button class="btn b-zalo" type="submit"><svg class="zi"><use href="#zl"/></svg>Gửi qua Zalo</button></div>
-      <p class="msg" id="fmsg" role="status">Trang sẽ sao chép lời nhắn, mở Zalo – quý đối tác chỉ cần dán và gửi.</p>
-    </form>
   </div>
 </section>
 
@@ -395,7 +388,7 @@ footer .warn{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .inst .x2{border:0;background:none;color:var(--mut);font-size:22px;width:36px;height:36px;cursor:pointer;flex:none}
 </style>
 <div class="inst" id="instBar" hidden role="dialog" aria-label="Cài ứng dụng">
-  <img src="icons/icon-192.png" alt="">
+  <img src="icon-192.png" alt="">
   <p><b>Cài ứng dụng Báo giá UVS</b><span id="instTxt">Thêm vào màn hình chính để mở nhanh như app.</span></p>
   <button class="btn b-red" id="instBtn" type="button">Cài đặt</button>
   <button class="x2" id="instX" type="button" aria-label="Đóng">×</button>
@@ -441,6 +434,11 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
 .lock{margin:auto;width:min(420px,92%);text-align:center;padding:30px 0}
 .lock form{display:flex;flex-direction:column;gap:12px;background:none;padding:0}
 .lock p{color:var(--mut)}
+.pwrap{position:relative}.pwrap input{width:100%;padding-right:52px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center;border-radius:10px}
+.eye:hover{color:var(--ink)}.eye.on .sl{display:inline!important}
+.rem{justify-content:flex-start;text-align:left}
+.lockbtn{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;min-height:36px;padding:0 12px;font:600 13px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}.lockbtn:hover{color:var(--redd);border-color:var(--redd)}
 .panel{display:grid;grid-template-columns:300px minmax(0,1fr);flex:1;min-height:0}
 .side{border-right:1px solid var(--line);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px;background:var(--soft)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -540,12 +538,12 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}.ed{padding:16px}}
 </style>
 <dialog id="set" class="set" aria-label="Cài đặt chính sách hợp tác">
-  <div class="sh"><b>Cài đặt chính sách hợp tác</b><div class="stabs" id="stabs" hidden role="tablist"><button type="button" class="on" id="tPol" role="tab">Soạn chính sách</button><button type="button" id="tPoster" role="tab">Ghép QR vào poster</button><button type="button" id="tProd" role="tab">Sản phẩm</button></div><span class="conn" id="conn">Đang kết nối…</span><button class="x" id="setX" type="button" aria-label="Đóng">×</button></div>
+  <div class="sh"><b>Cài đặt chính sách hợp tác</b><div class="stabs" id="stabs" hidden role="tablist"><button type="button" class="on" id="tPol" role="tab">Soạn chính sách</button><button type="button" id="tPoster" role="tab">Ghép QR vào poster</button><button type="button" id="tProd" role="tab">Sản phẩm</button></div><span class="conn" id="conn">Đang kết nối…</span><button type="button" class="lockbtn" id="lockOut" hidden title="Khóa cài đặt và quên mật khẩu đã lưu trên máy này">Khóa lại</button><button class="x" id="setX" type="button" aria-label="Đóng">×</button></div>
   <div class="lock" id="lock">
     <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#d7261e" stroke-width="1.8" style="margin:0 auto"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
     <h3 style="margin:10px 0 4px">Khu vực dành cho nhân viên IDECO</h3>
     <p>Nhập mật khẩu để soạn và gửi chính sách hợp tác.</p>
-    <form id="lockF"><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu"><button class="btn b-red" type="submit">Mở cài đặt</button><span class="smsg err" id="pwMsg" role="status"></span></form>
+    <form id="lockF"><div class="pwrap"><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu"><button type="button" class="eye" id="pwEye" aria-label="Hiện mật khẩu" title="Hiện / ẩn mật khẩu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18" style="display:none"/></svg></button></div><label class="tg rem"><input type="checkbox" id="pwRem" checked> Ghi nhớ mật khẩu trên máy này</label><button class="btn b-red" type="submit">Mở cài đặt</button><span class="smsg err" id="pwMsg" role="status"></span></form>
   </div>
   <div class="panel" id="panel" hidden>
     <aside class="side">
@@ -781,21 +779,6 @@ function openD(id){const p=P.find(x=>x.id===id);if(!p)return;$('#dc').innerHTML=
 $('#dx').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
 
-const F=['fName','fPerson','fPhone','fCity','fType','fNote'];
-try{const d=JSON.parse(localStorage.getItem('uvs_form')||'{}');F.forEach(k=>{if(d[k])$('#'+k).value=d[k]})}catch(e){}
-$('#f').addEventListener('input',()=>{try{localStorage.setItem('uvs_form',JSON.stringify(Object.fromEntries(F.map(k=>[k,$('#'+k).value]))))}catch(e){}});
-$('#f').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const miss=['fName','fPerson','fPhone'].filter(k=>!$('#'+k).value.trim());
-  if(miss.length){$('#fmsg').textContent='Vui lòng điền tên nhà thuốc, người liên hệ và số điện thoại.';$('#'+miss[0]).focus();return}
-  if(!/^[0-9 +.]{9,15}$/.test($('#fPhone').value.trim())){$('#fmsg').textContent='Số điện thoại chưa đúng định dạng.';$('#fPhone').focus();return}
-  const c=cur();
-  const t=`ĐĂNG KÝ HỢP TÁC – UVS THÁI LAN & HAMIFA\n• Đơn vị: ${$('#fName').value} (${$('#fType').value})\n• Người liên hệ: ${$('#fPerson').value} – ${$('#fPhone').value}\n• Khu vực: ${$('#fCity').value||'—'}\n• Quan tâm / ghi chú: ${$('#fNote').value||'Nhận báo giá sỉ toàn bộ nhóm sản phẩm'}${c.title?`\n• Theo chính sách: ${c.title}${c.staffName?' – NV phụ trách: '+c.staffName:''}`:''}`;
-  const pr=copy(t);const w=window.open(zurl(),'_blank','noopener');
-  const ok=await pr;
-  $('#fmsg').textContent=ok?'Đã sao chép lời nhắn và mở Zalo – dán vào khung chat để gửi cho IDECO.':'Đã mở Zalo – nếu chưa có lời nhắn, vui lòng gõ thông tin trên để gửi.';
-  if(!w)location.href=zurl();
-});
 window.IDECO_PRODUCTS={base:P0,get:()=>P,set(list){P=list;renderChips();render()}};
 render();
 }
@@ -3206,7 +3189,7 @@ else if(csId)watchPolicy(csId,true);
 else ref('settings/defaultId').on('value',s=>watchPolicy(s.val(),false),()=>showPolicy(null));
 
 /* ---------- Cài đặt (nhân viên) ---------- */
-let authed=false;try{authed=sessionStorage.getItem('uvs_auth')==='1'}catch(e){}
+let authed=false;try{authed=sessionStorage.getItem('uvs_auth')==='1'||localStorage.getItem('uvs_pw')===PASS}catch(e){}
 let started=false,STAFF={},POL={},curId=null,defId=null,me=LS.get('uvs_me')||'';
 const ed=$('#ed');
 const msg=(t,c)=>{const e=$('#sMsg');e.textContent=t;e.className='smsg '+(c||'')};
@@ -3221,15 +3204,18 @@ async function copyText(t,okMsg){
   catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();ok?msg(okMsg,'ok'):msg('Trình duyệt chặn sao chép – hãy bôi đen link và sao chép thủ công.','err')}
 }
 
+$('#pwEye').addEventListener('click',()=>{const i=$('#pw'),show=i.type==='password';i.type=show?'text':'password';$('#pwEye').classList.toggle('on',show);$('#pwEye').setAttribute('aria-label',show?'Ẩn mật khẩu':'Hiện mật khẩu');i.focus()});
+try{const sv=localStorage.getItem('uvs_pw');if(sv&&sv!==PASS)localStorage.removeItem('uvs_pw')}catch(e){}
+$('#lockOut').addEventListener('click',()=>{authed=false;try{sessionStorage.removeItem('uvs_auth');localStorage.removeItem('uvs_pw')}catch(e){}exitFull();$('#panel').hidden=true;$('#stabs').hidden=true;$('#lockOut').hidden=true;$('#lock').hidden=false;$('#pw').value='';setTimeout(()=>$('#pw').focus(),60)});
 $('#openSet').addEventListener('click',()=>{const d=$('#set');if(!d.open)d.showModal();if(authed)unlock();else setTimeout(()=>$('#pw').focus(),60)});
 $('#setX').addEventListener('click',()=>{exitFull();$('#set').close()});
 $('#set').addEventListener('cancel',e=>{if($('#edWrap').classList.contains('full')){e.preventDefault();exitFull()}});
 $('#lockF').addEventListener('submit',e=>{e.preventDefault();
-  if($('#pw').value===PASS){authed=true;try{sessionStorage.setItem('uvs_auth','1')}catch(x){}$('#pw').value='';$('#pwMsg').textContent='';unlock()}
+  if($('#pw').value===PASS){authed=true;try{sessionStorage.setItem('uvs_auth','1');$('#pwRem').checked?localStorage.setItem('uvs_pw',PASS):localStorage.removeItem('uvs_pw')}catch(x){}$('#pw').value='';$('#pw').type='password';$('#pwEye').classList.remove('on');$('#pwMsg').textContent='';unlock()}
   else{$('#pwMsg').textContent='Mật khẩu không đúng.';$('#pw').select()}});
 
 function unlock(){
-  $('#lock').hidden=true;$('#panel').hidden=false;$('#stabs').hidden=false;
+  $('#lock').hidden=true;$('#panel').hidden=false;$('#stabs').hidden=false;$('#lockOut').hidden=false;
   if(started)return;started=true;
   if(!db){msg('Chưa kết nối được Firebase – kiểm tra mạng rồi tải lại trang.','err')}
   else{
