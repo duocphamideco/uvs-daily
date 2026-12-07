@@ -503,6 +503,15 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
 .qh.nw{left:0;top:0;transform:translate(-50%,-50%);cursor:nwse-resize}.qh.ne{right:0;top:0;transform:translate(50%,-50%);cursor:nesw-resize}
 .qh.sw{left:0;bottom:0;transform:translate(-50%,50%);cursor:nesw-resize}.qh.se{right:0;bottom:0;transform:translate(50%,50%);cursor:nwse-resize}
 @media(pointer:coarse){.qh{width:26px;height:26px}}
+.plib{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.plh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.plrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.plit{all:unset;cursor:pointer;flex:none;width:110px;scroll-snap-align:start;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);position:relative}
+.plit img{display:block;width:100%;height:120px;object-fit:cover;background:#fff}
+.plit span{display:block;font-size:12px;font-weight:600;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plit.on{border-color:var(--red)}.plit:focus-visible{outline:3px solid var(--gold)}
+.plit i{position:absolute;top:5px;left:5px;font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:#1a1200;border-radius:6px;padding:1px 6px}
+.plempty{font-size:13px;color:var(--mut);padding:10px 2px}
 .pzr{display:flex;flex-direction:column;gap:12px}
 .pzr h4{display:flex;align-items:center;justify-content:space-between}
 .pill{font-size:12px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);border-radius:8px;padding:3px 8px}
@@ -636,7 +645,7 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
           <div class="qrside">
             <b>Mã QR riêng của chính sách này</b>
             <span class="hint">Khách quét mã sẽ mở đúng website kèm chính sách soạn riêng. Tải ảnh về để ghép vào poster hoặc gửi Zalo.</span>
-            <div class="row2"><button class="btn b-red mini" id="qrDl" type="button">Tải QR kèm nhãn (PNG)</button><button class="btn b-line mini" id="qrDlPlain" type="button">Tải QR trơn để ghép poster</button><button class="btn b-line mini" id="qrCopy" type="button">Sao chép ảnh QR</button><button class="btn b-zalo mini" id="qrToPoster" type="button">Chèn QR vào poster ➜</button></div>
+            <div class="row2"><button class="btn b-red mini" id="qrDl" type="button">Tải QR kèm nhãn (PNG)</button><button class="btn b-line mini" id="qrDlPlain" type="button">Tải QR trơn để ghép poster</button><button class="btn b-line mini" id="qrCopy" type="button">Sao chép ảnh QR</button><button class="btn b-zalo mini" id="qrToPoster" type="button">Chèn QR vào poster ➜</button><button class="btn b-red mini" id="qrPosterDl" type="button">Tải poster mặc định kèm QR</button></div>
           </div>
         </div>
       </div>
@@ -645,6 +654,10 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
     <section class="pzv" id="vPoster" hidden>
       <div class="pz">
         <div class="pzl">
+          <div class="plib">
+            <div class="plh"><b>Thư viện poster</b><span class="hint" id="plCount">Đang tải…</span></div>
+            <div class="plrow" id="plList"></div>
+          </div>
           <label class="pdrop" id="pDrop"><input type="file" id="pFile" accept="image/png,image/jpeg,image/webp" aria-label="Chọn ảnh poster"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 17v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b id="pDropT">Chọn ảnh poster</b><span id="pDropS">Hoặc kéo thả ảnh vào đây · PNG, JPG, WEBP · tối đa 30 MB</span></label>
           <div class="pprev" id="pzPrev">
             <div class="pph" id="pPh"><b>Poster sẽ hiện ở đây</b><span>Tải poster, QR của chính sách đang chọn sẽ tự đặt vào góc phải dưới.</span></div>
@@ -674,6 +687,14 @@ dialog::backdrop{background:rgba(8,14,32,.62);backdrop-filter:blur(3px)}
             <input id="pCapIn" maxlength="40" value="Quét xem chính sách" aria-label="Dòng chữ trên QR">
             <label class="tg"><input type="checkbox" id="pFrame" checked> Nền trắng sau QR (dễ quét hơn)</label>
             <label class="tg"><input type="checkbox" id="pPng" checked> Xuất PNG chất lượng cao (bỏ chọn = JPG nhẹ)</label>
+          </div>
+          <div class="box">
+            <h4>5. Lưu vào thư viện poster</h4>
+            <input id="plName" maxlength="60" placeholder="Tên poster, VD: Banner đại lý 2027" aria-label="Tên poster">
+            <button class="btn b-line mini" id="plSave" type="button">Lưu poster mới vào thư viện</button>
+            <button class="btn b-line mini" id="plSavePos" type="button" disabled>Lưu vị trí QR cho poster đang chọn</button>
+            <div class="row2"><button class="btn b-line mini" id="plDef" type="button" disabled>★ Đặt làm mặc định</button><button class="btn b-warn mini" id="plDel" type="button" disabled>Xóa poster</button></div>
+            <span class="hint">Poster mặc định + vị trí QR đã lưu dùng cho nút “Tải poster mặc định kèm QR” ở từng chính sách.</span>
           </div>
           <button class="btn b-red" id="pExport" type="button" disabled>Tạo poster & tải ảnh</button>
           <button class="btn b-line mini" id="pClear" type="button">Xóa ảnh poster</button>
@@ -3136,7 +3157,7 @@ const TS=()=>firebase.database.ServerValue.TIMESTAMP;
 /* ---------- Hiển thị chính sách cho khách ---------- */
 const qs=new URLSearchParams(location.search);
 const csId=(qs.get('cs')||(location.hash.match(/^#cs-([a-z0-9]+)$/i)||[])[1]||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const staffMap={};let pubOff=null;
+const staffMap={};let pubOff=null,lastPol=null;
 function setContact(st){
   const ph=digits(st&&st.phone)||HOT,show=fmtPhone(ph);
   document.querySelectorAll('.js-phone').forEach(e=>e.textContent=show);
@@ -3151,7 +3172,8 @@ function showPolicy(p,personal){
     $('#polBody').innerHTML='<div class="polempty">Chính sách hợp tác đang được cập nhật.<br>Vui lòng liên hệ hotline <b>0938 151 422</b> để nhận chính sách phù hợp với loại hình của quý khách.</div>';
     setContact(null);return;
   }
-  const st=Object.assign({name:p.staffName,phone:p.staffPhone,title:p.staffTitle},staffMap[p.staffId]||{});
+  lastPol=[p,personal];const sm=staffMap[p.staffId];
+  const st=sm===null?{}:Object.assign({name:p.staffName,phone:p.staffPhone,title:p.staffTitle},sm||{});
   $('#polTitle').textContent=p.title||'Chính sách hợp tác';
   const today=new Date();const tdy=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
   const exp=p.validTo&&p.validTo<tdy;
@@ -3170,7 +3192,7 @@ function watchPolicy(id,personal){
   const r=ref('policies/'+id);
   const h=s=>{const p=s.val();
     if(!p&&personal){ref('settings/defaultId').once('value').then(d=>watchPolicy(d.val(),false));return}
-    if(p&&p.staffId&&!staffMap[p.staffId])ref('staff/'+p.staffId).once('value').then(x=>{if(x.val())staffMap[p.staffId]=x.val();showPolicy(p,personal)}).catch(()=>showPolicy(p,personal));
+    if(p&&p.staffId&&!(p.staffId in staffMap))ref('staff/'+p.staffId).once('value').then(x=>{staffMap[p.staffId]=x.val()||null;showPolicy(p,personal)}).catch(()=>showPolicy(p,personal));
     else showPolicy(p,personal)};
   r.on('value',h,()=>showPolicy(null));pubOff=()=>r.off('value',h);
 }
@@ -3215,11 +3237,11 @@ $('#lockF').addEventListener('submit',e=>{e.preventDefault();
   else{$('#pwMsg').textContent='Mật khẩu không đúng.';$('#pw').select()}});
 
 function unlock(){
-  $('#lock').hidden=true;$('#panel').hidden=false;$('#stabs').hidden=false;$('#lockOut').hidden=false;
+  $('#lock').hidden=true;$('#panel').hidden=false;$('#stabs').hidden=false;$('#lockOut').hidden=false;if(typeof startPosters==='function')startPosters();
   if(started)return;started=true;
   if(!db){msg('Chưa kết nối được Firebase – kiểm tra mạng rồi tải lại trang.','err')}
   else{
-    ref('staff').on('value',s=>{STAFF=s.val()||{};Object.assign(staffMap,STAFF);renderStaff()},e=>msg('Không đọc được danh sách nhân viên: '+e.message,'err'));
+    ref('staff').on('value',s=>{STAFF=s.val()||{};for(const k in staffMap)if(!STAFF[k])staffMap[k]=null;Object.assign(staffMap,STAFF);renderStaff();if(lastPol)showPolicy(lastPol[0],lastPol[1])},e=>msg('Không đọc được danh sách nhân viên: '+e.message,'err'));
     ref('policies').on('value',s=>{POL=s.val()||{};renderList()},e=>msg('Không đọc được chính sách: '+e.message,'err'));
     ref('settings').on('value',s=>{const v=s.val()||{};defId=v.defaultId||null;if(v.baseUrl&&document.activeElement!==$('#baseUrl'))$('#baseUrl').value=v.baseUrl;renderList();updateLink()});
   }
@@ -3243,12 +3265,12 @@ $('#stSave').addEventListener('click',async()=>{
   const name=$('#stName').value.trim(),phone=digits($('#stPhone').value);
   if(!name||phone.length<9)return msg('Nhập họ tên và số điện thoại hợp lệ cho nhân viên.','err');
   const id=me||gid(),prev=me;me=id;LS.set('uvs_me',id);
-  try{await ref('staff/'+id).set({name,title:$('#stTitle').value.trim(),phone,updatedAt:TS()});$('#stSel').value=id;fillStaff();msg('Đã lưu nhân viên '+name+'.','ok')}
+  try{await ref('staff/'+id).set({name,title:$('#stTitle').value.trim(),phone,updatedAt:TS()});$('#stSel').value=id;fillStaff();const mine=Object.keys(POL).filter(k=>POL[k].staffId===id);if(mine.length)await Promise.all(mine.map(k=>ref('policies/'+k).update({staffName:name,staffPhone:phone,staffTitle:$('#stTitle').value.trim()})));msg('Đã lưu nhân viên '+name+(mine.length?' và cập nhật '+mine.length+' chính sách đang phụ trách.':'.'),'ok')}
   catch(e){me=prev;prev?LS.set('uvs_me',prev):LS.del('uvs_me');msg('Lưu nhân viên thất bại: '+e.message,'err')}
 });
 arm($('#stDel'),async()=>{
   if(!me)return msg('Chưa chọn nhân viên để xóa.','err');
-  try{await ref('staff/'+me).remove();msg('Đã xóa hồ sơ nhân viên. Các chính sách đã gửi vẫn giữ tên, số điện thoại cũ.','ok');me='';LS.del('uvs_me')}catch(e){msg('Xóa thất bại: '+e.message,'err')}
+  const gone=me;try{await ref('staff/'+gone).remove();const mine=Object.keys(POL).filter(id=>POL[id].staffId===gone);await Promise.all(mine.map(id=>ref('policies/'+id).update({staffName:'',staffPhone:'',staffTitle:''})));msg('Đã xóa nhân viên. '+(mine.length?mine.length+' chính sách của người này giờ hiển thị hotline công ty 0938 151 422 – chọn nhân viên khác rồi mở và Lưu lại để giao người phụ trách mới.':''),'ok');me='';LS.del('uvs_me')}catch(e){msg('Xóa thất bại: '+e.message,'err')}
 });
 
 /* Danh sách chính sách */
@@ -3300,9 +3322,16 @@ $('#pDef').addEventListener('click',async()=>{
   if(!curId||!POL[curId])return msg('Hãy lưu chính sách trước khi đặt làm mặc định.','err');
   try{await ref('settings/defaultId').set(curId);msg('Đã đặt làm chính sách mặc định – khách mở website không có link riêng sẽ thấy chính sách này.','ok')}catch(e){msg('Lỗi: '+e.message,'err')}
 });
-$('#pDup').addEventListener('click',()=>{
-  curId=null;$('#pCust').value='';$('#pTitle').value=($('#pTitle').value||'Chính sách')+' (bản sao)';updateLink();renderList();saveDraft();$('#pCust').focus();
-  msg('Đã tạo bản sao CHƯA LƯU – sửa tên khách, điều khoản công nợ… rồi bấm “Lưu Firebase” để có link riêng.','')});
+$('#pDup').addEventListener('click',async()=>{
+  if(!db)return msg('Chưa kết nối Firebase.','err');
+  if(!me||!STAFF[me])return msg('Chọn hoặc lưu hồ sơ nhân viên phụ trách trước (cột bên trái).','err');
+  const html=clean(ed.innerHTML);if(!ed.textContent.trim()&&!/<table|<hr/i.test(html))return msg('Chính sách đang trống – soạn hoặc chọn một chính sách rồi mới nhân bản.','err');
+  const st=STAFF[me],id=gid(),title=($('#pTitle').value.trim()||'Chính sách hợp tác').replace(/\s*\(bản sao\)$/,'')+' (bản sao)';
+  const data={title,type:$('#pType').value,customer:'',validTo:$('#pValid').value||'',html,staffId:me,staffName:st.name||'',staffPhone:st.phone||'',staffTitle:st.title||'',updatedBy:st.name||'',createdAt:TS(),updatedAt:TS()};
+  const b=$('#pDup');b.disabled=true;
+  try{await ref('policies/'+id).set(data);LS.del('uvs_draft');setForm(Object.assign({},data,{id}));$('#pCust').focus();
+    msg('Đã tạo bản sao mới, có link và mã QR riêng. Nhập tên khách, sửa điều khoản công nợ rồi bấm “Lưu Firebase”.','ok')}
+  catch(e){msg('Nhân bản thất bại: '+e.message,'err')}finally{b.disabled=false}});
 $('#pPrev').addEventListener('click',()=>{const p=$('#prev');if(!p.hidden){p.hidden=true;return}
   p.innerHTML=`<h2 style="margin-top:0">${esc($('#pTitle').value||'Chính sách hợp tác')}</h2>`+clean(ed.innerHTML);p.hidden=false;p.scrollIntoView({behavior:'smooth',block:'start'})});
 
@@ -3438,31 +3467,38 @@ function setSetTab(t){
   const ps=t==='poster';$('#panel').classList.toggle('pmode',t!=='pol');$('#vPoster').hidden=!ps;$('#vProd').hidden=t!=='prod';
   $('#tPol').classList.toggle('on',t==='pol');$('#tPoster').classList.toggle('on',ps);$('#tProd').classList.toggle('on',t==='prod');
   if(t==='prod'){exitFull();renderProdList()}
-  if(ps){exitFull();fillQrSel();if(!PZ.qrId){const id=curId||$('#pQrSel').value;if(id)loadQrFor(id)}requestAnimationFrame(layoutQ)}
+  if(ps){exitFull();fillQrSel();startPosters();if(!PZ.qrId){const id=curId||$('#pQrSel').value;if(id)loadQrFor(id)}if(!PZ.base&&defPoster&&POS[defPoster])selectPoster(defPoster);renderPosterLib();requestAnimationFrame(layoutQ)}
 }
 $('#tPol').addEventListener('click',()=>setSetTab('pol'));
 $('#tPoster').addEventListener('click',()=>setSetTab('poster'));
 $('#tProd').addEventListener('click',()=>setSetTab('prod'));
 $('#qrToPoster').addEventListener('click',()=>{if(!curId)return msg('Hãy lưu chính sách trước.','err');setSetTab('poster');loadQrFor(curId);if(!PZ.base)pmsg('Đã chèn QR – giờ chọn ảnh poster để ghép.','ok')});
 $('#pQrSel').addEventListener('change',e=>loadQrFor(e.target.value));
+function setPosterImage(img,name,pid){
+  const sc=Math.min(1,3200/Math.max(img.naturalWidth,img.naturalHeight),Math.sqrt(8500000/(img.naturalWidth*img.naturalHeight)));
+  PZ.w=Math.round(img.naturalWidth*sc);PZ.h=Math.round(img.naturalHeight*sc);
+  const b=document.createElement('canvas');b.width=PZ.w;b.height=PZ.h;b.getContext('2d').drawImage(img,0,0,PZ.w,PZ.h);PZ.base=b;PZ.name=name;PZ.ov=null;PZ.active=true;PZ.pid=pid||null;
+  const cv=$('#pCv');cv.width=PZ.w;cv.height=PZ.h;cv.getContext('2d').drawImage(b,0,0);
+  $('#pPh').hidden=true;$('#pStage').hidden=false;$('#pDropT').textContent='✓ '+name;$('#pDropS').textContent='Bấm để chọn ảnh khác từ máy';
+  const sp=pid&&POS[pid];
+  if(sp&&sp.qr){PZ.ov={x:sp.qr.x*PZ.w,y:sp.qr.y*PZ.h,size:sp.qr.s*PZ.w};freeQ()}
+  if(sp){if(typeof sp.cap==='string')$('#pCapIn').value=sp.cap;if(typeof sp.frame==='boolean')$('#pFrame').checked=sp.frame}
+  if(!PZ.qr){const id=curId||$('#pQrSel').value;if(id)loadQrFor(id)}
+  renderPosterLib();layoutQ();
+}
 async function loadPoster(f){
   if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type))return pmsg('Poster phải là ảnh PNG, JPG hoặc WEBP.','err');if(f.size>30*1024*1024)return pmsg('Ảnh vượt quá 30 MB.','err');
   const url=URL.createObjectURL(f);try{
     const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Không đọc được ảnh.'));i.src=url});
-    const sc=Math.min(1,3200/Math.max(img.naturalWidth,img.naturalHeight),Math.sqrt(8500000/(img.naturalWidth*img.naturalHeight)));
-    PZ.w=Math.round(img.naturalWidth*sc);PZ.h=Math.round(img.naturalHeight*sc);
-    const b=document.createElement('canvas');b.width=PZ.w;b.height=PZ.h;b.getContext('2d').drawImage(img,0,0,PZ.w,PZ.h);PZ.base=b;PZ.name=f.name;PZ.ov=null;PZ.active=true;
-    const cv=$('#pCv');cv.width=PZ.w;cv.height=PZ.h;cv.getContext('2d').drawImage(b,0,0);
-    $('#pPh').hidden=true;$('#pStage').hidden=false;$('#pDropT').textContent='✓ '+f.name;$('#pDropS').textContent='Bấm để chọn ảnh khác';
-    if(!PZ.qr){const id=curId||$('#pQrSel').value;if(id)loadQrFor(id)}
-    layoutQ();pmsg(PZ.qr?'Kéo QR tới vị trí đẹp rồi bấm “Tạo poster & tải ảnh”.':'Chọn chính sách để lấy mã QR.','ok');
+    setPosterImage(img,f.name,null);$('#plName').value=f.name.replace(/\.[^.]+$/,'').slice(0,60);
+    pmsg(PZ.qr?'Kéo QR tới vị trí đẹp rồi bấm “Tạo poster & tải ảnh”, hoặc lưu poster này vào thư viện.':'Chọn chính sách để lấy mã QR.','ok');
   }catch(e){pmsg(e.message,'err')}finally{URL.revokeObjectURL(url);$('#pFile').value=''}
 }
 $('#pFile').addEventListener('change',e=>loadPoster(e.target.files[0]));
 ['dragenter','dragover'].forEach(v=>$('#pDrop').addEventListener(v,e=>{e.preventDefault();$('#pDrop').classList.add('drag')}));
 ['dragleave','drop'].forEach(v=>$('#pDrop').addEventListener(v,e=>{e.preventDefault();$('#pDrop').classList.remove('drag')}));
 $('#pDrop').addEventListener('drop',e=>loadPoster(e.dataTransfer.files[0]));
-$('#pClear').addEventListener('click',()=>{PZ.base=null;PZ.ov=null;$('#pStage').hidden=true;$('#pPh').hidden=false;$('#pDropT').textContent='Chọn ảnh poster';$('#pDropS').textContent='Hoặc kéo thả ảnh vào đây · PNG, JPG, WEBP · tối đa 30 MB';syncQ();pmsg('Đã xóa ảnh poster.','')});
+$('#pClear').addEventListener('click',()=>{PZ.base=null;PZ.ov=null;PZ.pid=null;renderPosterLib();$('#pStage').hidden=true;$('#pPh').hidden=false;$('#pDropT').textContent='Chọn ảnh poster';$('#pDropS').textContent='Hoặc kéo thả ảnh vào đây · PNG, JPG, WEBP · tối đa 30 MB';syncQ();pmsg('Đã xóa ảnh poster.','')});
 $('#pSize').addEventListener('input',e=>{if(!PZ.ov)return;const o=PZ.ov,od=dimQ(o.size),cx=o.x+od.w/2,cy=o.y+od.h/2;o.size=cl(PZ.w*Number(e.target.value)/100,bnd().min,bnd().max);const nd=dimQ(o.size);o.x=cx-nd.w/2;o.y=cy-nd.h/2;normQ();freeQ();syncQ()});
 $('#pPos').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PZ.pos=b.dataset.p;document.querySelectorAll('#pPos button').forEach(x=>x.classList.toggle('on',x===b));cornerQ(PZ.pos);syncQ()});
 ['#pCapIn','#pFrame'].forEach(x=>$(x).addEventListener('input',syncQ));$('#pFrame').addEventListener('change',syncQ);
@@ -3551,21 +3587,63 @@ arm($('#prDel'),async()=>{
   catch(e){pmg('Xóa thất bại: '+e.message,'err')}
 });
 fillProd(null);
+function composePoster(base,w,h,o,qrImg,cap,fr,png){
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');
+  if(!png){c.fillStyle='#fff';c.fillRect(0,0,w,h)}c.drawImage(base,0,0,w,h);
+  const z=o.size,d=dimQ(z),pad=z*QP,lh=z*QL;
+  if(fr){c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=Math.max(3,z*.06);c.shadowOffsetY=Math.max(1,z*.02);c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(o.x,o.y,d.w,d.h,Math.max(2,z*.04)):c.rect(o.x,o.y,d.w,d.h);c.fill();c.restore()}
+  if(cap){let fs=Math.max(6,Math.round(z*.12));const ff=n=>`800 ${n}px "Be Vietnam Pro",Arial,sans-serif`;c.font=ff(fs);while(fs>5&&c.measureText(cap).width>z){fs--;c.font=ff(fs)}
+    c.textAlign='center';c.textBaseline='middle';if(!fr){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=Math.max(1,z*.014);c.lineJoin='round';c.strokeText(cap,o.x+d.w/2,o.y+pad+lh*.52)}c.fillStyle='#c4201a';c.fillText(cap,o.x+d.w/2,o.y+pad+lh*.52)}
+  c.imageSmoothingEnabled=false;c.drawImage(qrImg,o.x+pad,o.y+pad+lh,z,z);return cv;
+}
+async function downloadCanvas(cv,png,pid){
+  const blob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Không xuất được ảnh.')),png?'image/png':'image/jpeg',png?undefined:.95));
+  const p=POL[pid]||{},nm='Poster_QR_'+(norm(p.customer||p.title||'chinh_sach').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'chinh_sach')+(png?'.png':'.jpg');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return nm;
+}
 $('#pExport').addEventListener('click',async()=>{
   if(!PZ.base||!PZ.qr||!PZ.ov||PZ.busy)return;PZ.busy=true;syncQ();
-  try{
-    const cv=document.createElement('canvas');cv.width=PZ.w;cv.height=PZ.h;const c=cv.getContext('2d');const png=$('#pPng').checked;
-    if(!png){c.fillStyle='#fff';c.fillRect(0,0,PZ.w,PZ.h)}c.drawImage(PZ.base,0,0);
-    const o=PZ.ov,z=o.size,d=dimQ(z),pad=z*QP,lh=z*QL,fr=$('#pFrame').checked,cap=$('#pCapIn').value.trim();
-    if(fr){c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=Math.max(3,z*.06);c.shadowOffsetY=Math.max(1,z*.02);c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(o.x,o.y,d.w,d.h,Math.max(2,z*.04)):c.rect(o.x,o.y,d.w,d.h);c.fill();c.restore()}
-    if(cap){let fs=Math.max(6,Math.round(z*.12));const ff=n=>`800 ${n}px "Be Vietnam Pro",Arial,sans-serif`;c.font=ff(fs);while(fs>5&&c.measureText(cap).width>z){fs--;c.font=ff(fs)}
-      c.textAlign='center';c.textBaseline='middle';if(!fr){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=Math.max(1,z*.014);c.lineJoin='round';c.strokeText(cap,o.x+d.w/2,o.y+pad+lh*.52)}c.fillStyle='#c4201a';c.fillText(cap,o.x+d.w/2,o.y+pad+lh*.52)}
-    c.imageSmoothingEnabled=false;c.drawImage(PZ.qr,o.x+pad,o.y+pad+lh,z,z);
-    const blob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Không xuất được ảnh.')),png?'image/png':'image/jpeg',png?undefined:.95));
-    const p=POL[PZ.qrId]||{},nm='Poster_QR_'+(norm(p.customer||p.title||'chinh_sach').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'chinh_sach')+(png?'.png':'.jpg');
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    pmsg('Đã tải '+nm+' – gửi Zalo hoặc in cho khách.','ok');
-  }catch(e){pmsg(e.message,'err')}finally{PZ.busy=false;syncQ()}
+  try{const png=$('#pPng').checked;const cv=composePoster(PZ.base,PZ.w,PZ.h,PZ.ov,PZ.qr,$('#pCapIn').value.trim(),$('#pFrame').checked,png);const nm=await downloadCanvas(cv,png,PZ.qrId);pmsg('Đã tải '+nm+' – gửi Zalo hoặc in cho khách.','ok')}
+  catch(e){pmsg(e.message,'err')}finally{PZ.busy=false;syncQ()}
+});
+
+/* ---------- Thư viện poster (Firebase) ---------- */
+let POS={},defPoster=null,posStarted=false;
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Không đọc được ảnh poster.'));i.src=u});
+function startPosters(){if(posStarted||!db)return;posStarted=true;
+  ref('posters').on('value',s=>{POS=s.val()||{};if(PZ.pid&&!POS[PZ.pid])PZ.pid=null;renderPosterLib();
+    if(!PZ.base&&!$('#vPoster').hidden&&defPoster&&POS[defPoster])selectPoster(defPoster)},e=>{$('#plCount').textContent='Không đọc được thư viện: '+e.message});
+  ref('settings/defaultPoster').on('value',s=>{defPoster=s.val()||null;renderPosterLib()});
+}
+function renderPosterLib(){
+  const ids=Object.keys(POS).filter(k=>POS[k]&&POS[k].img).sort((a,b)=>(a===defPoster?-1:b===defPoster?1:(POS[b].createdAt||0)-(POS[a].createdAt||0)));
+  $('#plCount').textContent=ids.length?ids.length+' poster · bấm để dùng':'Chưa có poster';
+  $('#plList').innerHTML=ids.length?ids.map(k=>`<button type="button" class="plit${k===PZ.pid?' on':''}" data-pid="${esc(k)}" title="${esc(POS[k].name||'')}">${k===defPoster?'<i>★ Mặc định</i>':''}<img src="${/^data:image\//.test(POS[k].img)?POS[k].img:''}" alt="" loading="lazy"><span>${esc(POS[k].name||'Poster')}</span></button>`).join(''):'<div class="plempty">Tải poster/banner lên ở ô bên dưới, chỉnh vị trí QR rồi bấm “Lưu poster mới vào thư viện”.</div>';
+  const has=!!(PZ.pid&&POS[PZ.pid]);$('#plSavePos').disabled=!has||!PZ.ov;$('#plDef').disabled=!has||PZ.pid===defPoster;$('#plDel').disabled=!has;
+}
+async function selectPoster(pid){const sp=POS[pid];if(!sp)return;try{const img=await loadImg(sp.img);setPosterImage(img,sp.name||'Poster',pid);$('#plName').value=sp.name||'';pmsg('Đang dùng poster “'+(sp.name||'')+'”.'+(sp.qr?' QR đã đặt theo vị trí đã lưu.':''),'ok')}catch(e){pmsg(e.message,'err')}}
+$('#plList').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(b)selectPoster(b.dataset.pid)});
+function posterData(){let out='';for(const [mx,q] of [[2000,.86],[1700,.84],[1400,.82],[1200,.8]]){const sc=Math.min(1,mx/Math.max(PZ.w,PZ.h)),w=Math.round(PZ.w*sc),h=Math.round(PZ.h*sc),cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(PZ.base,0,0,w,h);out=cv.toDataURL('image/jpeg',q);if(out.length<1500000)break}return out}
+const qrRatio=()=>PZ.ov?{x:PZ.ov.x/PZ.w,y:PZ.ov.y/PZ.h,s:PZ.ov.size/PZ.w}:null;
+$('#plSave').addEventListener('click',async()=>{
+  if(!db)return pmsg('Chưa kết nối Firebase.','err');if(!PZ.base)return pmsg('Chọn ảnh poster trước.','err');
+  const name=$('#plName').value.trim()||PZ.name||'Poster';const b=$('#plSave');b.disabled=true;b.textContent='Đang lưu…';
+  try{const id='po'+gid(),img=posterData(),d={name,img,cap:$('#pCapIn').value.trim(),frame:$('#pFrame').checked,createdAt:TS(),by:(STAFF[me]||{}).name||''};const r=qrRatio();if(r)d.qr=r;
+    await ref('posters/'+id).set(d);PZ.pid=id;if(!defPoster)await ref('settings/defaultPoster').set(id);renderPosterLib();pmsg('Đã lưu “'+name+'” vào thư viện ('+Math.round(img.length*.75/1024)+' KB).'+(defPoster===id?' Đây là poster mặc định.':''),'ok')}
+  catch(e){pmsg('Lưu thất bại: '+e.message,'err')}finally{b.disabled=false;b.textContent='Lưu poster mới vào thư viện'}
+});
+$('#plSavePos').addEventListener('click',async()=>{if(!PZ.pid||!PZ.ov)return;try{await ref('posters/'+PZ.pid).update({qr:qrRatio(),cap:$('#pCapIn').value.trim(),frame:$('#pFrame').checked});pmsg('Đã lưu vị trí, kích thước QR và dòng chữ cho poster này.','ok')}catch(e){pmsg('Lỗi: '+e.message,'err')}});
+$('#plDef').addEventListener('click',async()=>{if(!PZ.pid)return;try{await ref('settings/defaultPoster').set(PZ.pid);pmsg('Đã đặt làm poster mặc định.','ok')}catch(e){pmsg('Lỗi: '+e.message,'err')}});
+arm($('#plDel'),async()=>{if(!PZ.pid)return;const id=PZ.pid;try{await ref('posters/'+id).remove();if(defPoster===id)await ref('settings/defaultPoster').remove();PZ.pid=null;renderPosterLib();pmsg('Đã xóa poster khỏi thư viện. Ảnh đang mở vẫn ghép được.','ok')}catch(e){pmsg('Xóa thất bại: '+e.message,'err')}});
+$('#qrPosterDl').addEventListener('click',async()=>{
+  if(!curId)return msg('Hãy lưu chính sách trước.','err');startPosters();
+  if(!defPoster||!POS[defPoster])return msg('Chưa có poster mặc định – vào tab “Ghép QR vào poster”, tải banner lên và lưu vào thư viện.','err');
+  const b=$('#qrPosterDl');b.disabled=true;
+  try{const sp=POS[defPoster],img=await loadImg(sp.img),w=img.naturalWidth,h=img.naturalHeight,qc=drawQR(true,null,curId,true);if(!qc)throw new Error('Chưa tạo được QR – kiểm tra địa chỉ website.');
+    const q=await loadImg(qc.toDataURL('image/png'));const r=sp.qr||{x:0,y:0,s:.22};let o={x:r.x*w,y:r.y*h,size:r.s*w};
+    if(!sp.qr){const d=dimQ(o.size),g=Math.min(w,h)*.026;o.x=w-d.w-g;o.y=h-d.h-g}
+    const cv=composePoster(img,w,h,o,q,typeof sp.cap==='string'?sp.cap:'Quét xem chính sách',sp.frame!==false,true);const nm=await downloadCanvas(cv,true,curId);msg('Đã tải '+nm+' – poster “'+(sp.name||'')+'” kèm QR của khách này.','ok')}
+  catch(e){msg('Không tạo được poster: '+e.message,'err')}finally{b.disabled=false}
 });
 }
 </script>
